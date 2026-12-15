@@ -14,7 +14,6 @@ BioSeg, kuş ses kayıtlarını segmentlere ayırmak, uzman doğrulamasıyla eti
 ---
 
 ## ✨ Özellikler
-
 - **Ses görüntüleme:** Etkileşimli dalga biçimi ve spektrogram (doğrusal/Mel), yakınlaştırma, kaydırma ve bölge seçimi
 - **Ön işleme:** Spektral kapılama ile gürültü azaltma, LUFS ses düzeyi normalleştirme; ayrı bir adım olarak ya da tespitten hemen önce otomatik uygulanabilir
 - **Aday tür tespiti:** [BirdNET-Analyzer](https://birdnet.cornell.edu/) (Cornell K. Lisa Yang Biyoakustik Koruma Merkezi) kaydın tamamını tarar
