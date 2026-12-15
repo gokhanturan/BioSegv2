@@ -1,4 +1,4 @@
-# 🐦 Yapay Zekâ ile Kuş Seslerinin Akustik Analizi ve Tür Zenginliğinin Belirlenmesi
+# 🐦 Yapay Zeka ile Kuş Seslerinin Akustik Analizi ve Tür Zenginliğinin Belirlenmesi
 
 **BioSeg Labeling Studio v2.0** · Doktora tezi yazılımı · Süleyman Demirel Üniversitesi, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği Anabilim Dalı
 
@@ -24,7 +24,7 @@ BioSeg, kuş ses kayıtlarını segmentlere ayırmak, uzman doğrulamasıyla eti
 - **Veri seti dışa aktarımı:** Her etiketli segment bir WAV dosyası ve CSV'de bir satır olarak kaydedilir
 - **Tür zenginliği belirleme:** Nokta, habitat ve bölge düzeyinde gözlenen tür sayıları, örnekleme çabası, tür birikim ve seyreltme eğrileri
 - **Tür sınıflandırma:** BirdNET 2.4, Perch 2.0 ve ikisinin birleşimi üzerinde, kayıt gruplu çapraz doğrulama ile eğitim, karşılaştırma ve anlamlılık testi
-- **Yapay zekâ ile tür zenginliği:** Sınıflandırma çıktılarından nokta düzeyinde tür listeleri oluşturur ve uzman listeleriyle karşılaştırır
+- **Yapay zeka ile tür zenginliği:** Sınıflandırma çıktılarından nokta düzeyinde tür listeleri oluşturur ve uzman listeleriyle karşılaştırır
 - **Veri kalitesi araçları:** Yinelenen ve eksik kayıt denetimi, tanım verileri yöneticisi, CSV görüntüleyici, konum haritası
 - **Platform:** Windows, Linux ve macOS (paketlenmiş `.exe` yalnızca Windows)
 
@@ -171,17 +171,17 @@ Tablodaki bir satıra tıklamak o segmenti seçer, vurgular ve oynatır. Etiketl
 ### 7. Veri setini analiz edin
 **"Analiz"** sekmesi veri seti düzeyindeki araçları toplar:
 
-| Grup | Araç | Ne yapar |
-|---|---|---|
-| Veri Seti Yönetimi | Veri Seti (CSV) | Kayıtlı segmentleri tabloda gösterir; arama ve sıralama yapılabilir |
-| | Veri Kalitesi Denetimi | Yinelenen ve eksik kayıtları bulur; yinelenenleri iki onayla siler |
-| Veri Seti Analizi | Veri Seti Özeti | Kayıt sayılarını tür, bölge ve habitata göre gösterir |
-| | Habitat Bilgileri | Tanımlı noktaları ve habitat tiplerini, hangilerinin etiketlendiğini gösterir |
-| | Tür Zenginliği Belirleme | Noktalara göre tür sayısını, tür birikim ve seyreltme eğrilerini ve yapay zekâ karşılaştırmasını gösterir |
-| | Konum Haritası | Kayıt noktalarını harita üzerinde gösterir |
-| Tür Sınıflandırma | 1. Sınıflandırma Klasörleri | Etiketli segmentleri tür klasörlerine ayırır; önce bu yapılmalıdır |
+| Grup | Araç | Ne yapar                                                                                                                                                                              |
+|---|---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Veri Seti Yönetimi | Veri Seti (CSV) | Kayıtlı segmentleri tabloda gösterir; arama ve sıralama yapılabilir                                                                                                                   |
+| | Veri Kalitesi Denetimi | Yinelenen ve eksik kayıtları bulur; yinelenenleri iki onayla siler                                                                                                                    |
+| Veri Seti Analizi | Veri Seti Özeti | Kayıt sayılarını tür, bölge ve habitata göre gösterir                                                                                                                                 |
+| | Habitat Bilgileri | Tanımlı noktaları ve habitat tiplerini, hangilerinin etiketlendiğini gösterir                                                                                                         |
+| | Tür Zenginliği Belirleme | Noktalara göre tür sayısını, tür birikim ve seyreltme eğrilerini ve yapay zeka karşılaştırmasını gösterir                                                                             |
+| | Konum Haritası | Kayıt noktalarını harita üzerinde gösterir                                                                                                                                            |
+| Tür Sınıflandırma | 1. Sınıflandırma Klasörleri | Etiketli segmentleri tür klasörlerine ayırır; önce bu yapılmalıdır                                                                                                                    |
 | | 2. Tür Sınıflandırma Eğitimi | Model seçilir (BirdNET 2.4, Perch 2.0, BirdNET + Perch); başarı çapraz doğrulamayla ölçülür. Seçim penceresindeki **Model Karşılaştırma** düğmesi kayıtlı sonuçları yan yana gösterir |
-| | 3. Başarı Sınırı Analizi | Kayıtlı sonuçlara bakar, eğitim yapmaz; başarıyı modelin mi verinin mi sınırladığını gösterir |
+| | 3. Başarı Sınırı Analizi | Kayıtlı sonuçlara bakar, eğitim yapmaz; başarıyı modelin mi verinin mi sınırladığını gösterir                                                                                         |
 
 Tür listesini, habitat noktalarını ve açılır listeleri düzenleyen **Tanım Verileri Yöneticisi** ve **Yedekten Geri Yükle** araçlarına **Ön Hazırlık** sekmesinden ve **Veri Seti** menüsünden ulaşılır.
 
@@ -271,14 +271,14 @@ Her etiketli segment için:
 
 ## 📈 Tür Zenginliği Belirleme
 
-**Analiz → Tür Zenginliği Belirleme** penceresi, her noktada ve bölgede belirlenen türleri ve bunların arkasındaki örnekleme çabasını raporlar. Pencerenin sekmeleri: *Genel Bakış, Noktalar, Habitat / Bölge, Tür Yapısı, Yapay Zekâ, Yöntem / Rapor*.
+**Analiz → Tür Zenginliği Belirleme** penceresi, her noktada ve bölgede belirlenen türleri ve bunların arkasındaki örnekleme çabasını raporlar. Pencerenin sekmeleri: *Genel Bakış, Noktalar, Habitat / Bölge, Tür Yapısı, Yapay Zeka, Yöntem / Rapor*.
 
 - **Örnekleme birimi:** `Habitat_ID` ile tanımlanan örnekleme noktasıdır. Bir tür, bir noktada uzman doğrulamalı en az bir segmentte belirlenmişse o noktada var kabul edilir (nokta × tür varlık-yokluk, yani insidans matrisi). Aynı noktadaki birden çok kayıt ve segment tek birim içinde birleştirilir.
 - **Gözlenen tür zenginliği:** Nokta, habitat sınıfı ve il düzeyinde, en az bir noktada belirlenen farklı tür sayısıdır.
 - **Seyreltme (rarefaction):** Farklı sayıda noktaya sahip grupların karşılaştırılabilmesi için örnek temelli analitik formülle hesaplanır (Coleman vd., 1982; Colwell vd., 2004): S(k) = Σ_i [1 − C(m − n_i, k) / C(m, k)]. Burada m nokta sayısı, k seçilen nokta sayısı, n_i i. türün belirlendiği nokta sayısıdır. Gruplar, en az noktaya sahip grubun nokta sayısına seyreltilerek karşılaştırılır.
 - **Tür birikim eğrisi:** Aynı formülle k = 1, 2, …, m için çizilir; noktalar rastgele sırayla eklendikçe beklenen tür sayısını gösterir. ±1 standart sapma bandı yalnızca eldeki noktaların farklı sıralanmasından kaynaklanan değişkenliği yansıtır. Eğri son noktada sona erer; ekstrapolasyon ve asimptotik zenginlik kestirimi yapılmaz. Yatay seyreden bir eğri örnekleme yeterliliği için betimleyici bir göstergedir, katı bir istatistiksel test değildir.
 - **Örnekleme çabası:** Çaba, her **özgün kayıt** için yalnızca bir kez toplanır; aynı kayıttan kesilen birden çok segment çifte sayılmaz.
-- **Yapay Zekâ sekmesi:** Her noktada modelin belirlediği türleri uzman listeleriyle karşılaştırır (bkz. aşağıdaki bölüm).
+- **Yapay Zeka sekmesi:** Her noktada modelin belirlediği türleri uzman listeleriyle karşılaştırır (bkz. aşağıdaki bölüm).
 
 Bu özelliğin tamamı, bağımsız örnekleme birimlerini (nokta, kayıt) tekrarlı segmentlerden ayırt etmek için `Habitat_ID` ve `Original_Recording_Name` sütunlarına dayanır.
 
@@ -310,8 +310,8 @@ Eğitim: Adam eniyileyici (Keras varsayılan öğrenme hızı), seyrek kategorik
 - **Modeller arası karşılaştırma:** Makro F1 farkları üzerinden eşleştirilmiş, **Nadeau–Bengio düzeltmeli t testi** (Nadeau ve Bengio, 2003). İki model yalnızca aynı sınıf kümesi ve aynı (tekrar, kat) bölmeleriyle değerlendirilmişse karşılaştırılır. Birinci ailede (BirdNET–Perch) düzeltme yapılmaz; ikinci ailede (birleşik–BirdNET, birleşik–Perch) **Holm** düzeltmesi uygulanır (Holm, 1979). Anlamlı fark bulunamaması, modellerin eşdeğer olduğunu değil, mevcut veriyle farkın kanıtlanamadığını gösterir.
 - **Tekrarlanabilirlik:** Kat bölmeleri için tohum 42 + tekrar numarasıdır. Model başlatma ve eğitim rastgeleliği her kat için ayrıca sabitlenir (`keras.utils.set_random_seed`). Her sonuç, bölme parmak iziyle birlikte kaydedilir.
 
-### Yapay zekâ ile tür zenginliği
-Tür Zenginliği Belirleme penceresindeki **Yapay Zekâ** sekmesi, sınıflandırma hatalarının nokta düzeyindeki tür zenginliğine yansımasını ölçer. Girdi, uzmanın ayırdığı segmentlerdir; her segmentin tahmini, o segmentin kaynak kaydını eğitimde görmemiş çapraz doğrulama modelinden gelir. Tahmin edilen sınıfın olasılığı belirli bir eşiğin altındaysa segment "tür yok" sayılır (eşikler 0, 0,5, 0,7, 0,9). Ölçütler: tespit oranı, uzman ve model tür sayıları, nokta başına tür sayısı farkının ortalama mutlak değeri, Spearman korelasyonu, (nokta, tür) çiftleri üzerinden kesinlik, duyarlılık ve Jaccard benzerliği, yanlış pozitif ve kaçırılan tür çiftleri. Kapsam **yalnızca sınıflandırma hatalarıdır**; ham kayıt taramasındaki tespit ve segmentasyon hataları dışındadır. Evren modelin tanıdığı türlerle sınırlıdır.
+### Yapay zeka ile tür zenginliği
+Tür Zenginliği Belirleme penceresindeki **Yapay Zeka** sekmesi, sınıflandırma hatalarının nokta düzeyindeki tür zenginliğine yansımasını ölçer. Girdi, uzmanın ayırdığı segmentlerdir; her segmentin tahmini, o segmentin kaynak kaydını eğitimde görmemiş çapraz doğrulama modelinden gelir. Tahmin edilen sınıfın olasılığı belirli bir eşiğin altındaysa segment "tür yok" sayılır (eşikler 0, 0,5, 0,7, 0,9). Ölçütler: tespit oranı, uzman ve model tür sayıları, nokta başına tür sayısı farkının ortalama mutlak değeri, Spearman korelasyonu, (nokta, tür) çiftleri üzerinden kesinlik, duyarlılık ve Jaccard benzerliği, yanlış pozitif ve kaçırılan tür çiftleri. Kapsam **yalnızca sınıflandırma hatalarıdır**; ham kayıt taramasındaki tespit ve segmentasyon hataları dışındadır. Evren modelin tanıdığı türlerle sınırlıdır.
 
 ## 🔬 Bilimsel ve Yöntemsel Notlar
 
@@ -340,7 +340,7 @@ Bu proje GNU Affero Genel Kamu Lisansı v3.0 (AGPL-3.0) ile lisanslanmıştır. 
 
 > Turan, G. (2026). *BioSeg Labeling Studio v2.0* (Sürüm 2.0.0) [Yazılım]. Zenodo. https://doi.org/10.5281/zenodo.24110426
 
-> Turan, G. (2026). *Yapay Zekâ ile Kuş Seslerinin Akustik Analizi ve Tür Zenginliğinin Belirlenmesi* (Doktora tezi). Süleyman Demirel Üniversitesi, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği Anabilim Dalı, Isparta.
+> Turan, G. (2026). *Yapay Zeka ile Kuş Seslerinin Akustik Analizi ve Tür Zenginliğinin Belirlenmesi* (Doktora tezi). Süleyman Demirel Üniversitesi, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği Anabilim Dalı, Isparta.
 
 > Turan, G., Küçüksille, E.U., Süel, H. (2026). BioSeg: An open-source software for bioacoustic segmentation, cluster-assisted labeling, and dataset generation. *SoftwareX*, 35, 102902. https://doi.org/10.1016/j.softx.2026.102902
 
@@ -363,7 +363,7 @@ BioSegv2/
 │   │                          # Perch 2.0 sarmalayıcısı (ml/ için gömülü temsil çıkarımı)
 │   ├── ml/                    # Sınıflandırıcı eğitimi (BirdNET 2.4 / Perch 2.0 / birleşik gömülü temsil),
 │   │                          # kayıt gruplu çapraz doğrulama, ölçütler, model anlamlılık testi,
-│   │                          # öğrenme eğrisi, yapay zekâ ile tür zenginliği uyumu
+│   │                          # öğrenme eğrisi, yapay zeka ile tür zenginliği uyumu
 │   ├── visualization/         # Spektrogram hesaplama
 │   ├── data/                  # Yapılandırma, CSV işleme, veri seti özeti, tür zenginliği
 │   │                          # (insidans matrisi, seyreltme), konum haritası, veri kalitesi
