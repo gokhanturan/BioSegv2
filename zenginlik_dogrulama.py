@@ -1,7 +1,7 @@
 """
 zenginlik_dogrulama.py
 ======================
-Yapay zekâ (model) çıktılarından elde edilen tür zenginliğini, uzman etiketlerinden
+Yapay zeka (model) çıktılarından elde edilen tür zenginliğini, uzman etiketlerinden
 elde edilen zenginlikle KARŞILAŞTIRIR (nokta düzeyinde).
 
 Kapsam: girdi uzmanın ayırdığı segmentlerdir; ölçülen, sınıflandırma hatalarının tür

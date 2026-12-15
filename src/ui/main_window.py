@@ -673,7 +673,7 @@ class SpeciesRichnessDialog(_BaseSummaryDialog):
         return self._note_card("Bu sekmenin yorum sınırı", " ".join(parts + [verdict]))
 
     def _ai_page(self) -> QScrollArea:
-        """Yapay zekâ (BirdNET / Perch / birleşik) ile belirlenen tür zenginliğinin uzman etiketleriyle uyumu."""
+        """Yapay zeka (BirdNET / Perch / birleşik) ile belirlenen tür zenginliğinin uzman etiketleriyle uyumu."""
         from ..ml import ai_richness
         from ..ml import richness_validation as _rv
         try:
@@ -683,7 +683,7 @@ class SpeciesRichnessDialog(_BaseSummaryDialog):
         res = ai_richness.build_rows(stored)
         widgets = []
         note, nv = self._card()
-        title = QLabel("Yapay zekâ ile belirlenen tür zenginliği")
+        title = QLabel("Yapay zeka ile belirlenen tür zenginliği")
         title.setObjectName("sec_title")
         nv.addWidget(title)
         lab = QLabel(ai_richness.SCOPE_NOTE)
@@ -918,7 +918,7 @@ class SpeciesRichnessDialog(_BaseSummaryDialog):
         tabs.tabBar().setUsesScrollButtons(True)      # dar pencerede sekmeler kırpılmaz, kaydırma okları çıkar
         tabs.tabBar().setExpanding(False)
         for page, name in ((tab1, "Genel Bakış"), (tab2, "Noktalar"), (tab3, "Habitat / Bölge"),
-                           (tab4, "Tür Yapısı"), (tab_ai, "Yapay Zekâ"),
+                           (tab4, "Tür Yapısı"), (tab_ai, "Yapay Zeka"),
                            (tab5, "Yöntem / Rapor")):
             tabs.addTab(page, name)
         outer.addWidget(tabs, 1)

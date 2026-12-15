@@ -1,4 +1,4 @@
-"""Yapay zekâ ile tür zenginliği sekmesi: kayıtlı zenginlik uyumlarının modeller arası tablosu."""
+"""Yapay zeka ile tür zenginliği sekmesi: kayıtlı zenginlik uyumlarının modeller arası tablosu."""
 import os
 from types import SimpleNamespace
 
@@ -76,8 +76,8 @@ def test_dialog_has_ai_tab_with_table(tmp_path, monkeypatch):
     d = mw.SpeciesRichnessDialog(compute_summary(pd.DataFrame(rows)))
     tabs = d.findChildren(QtWidgets.QTabWidget)[0]
     names = [tabs.tabText(i) for i in range(tabs.count())]
-    assert "Yapay Zekâ" in names
-    page = tabs.widget(names.index("Yapay Zekâ"))
+    assert "Yapay Zeka" in names
+    page = tabs.widget(names.index("Yapay Zeka"))
     tables = page.findChildren(QtWidgets.QTableWidget)
     assert len(tables) == 1 and tables[0].rowCount() == 2 * len(zu["esikler"])
     d.close()
@@ -94,7 +94,7 @@ def test_dialog_ai_tab_without_results(tmp_path, monkeypatch):
             for p in range(6) for k in range(3 + p)]
     d = mw.SpeciesRichnessDialog(compute_summary(pd.DataFrame(rows)))
     tabs = d.findChildren(QtWidgets.QTabWidget)[0]
-    page = tabs.widget([tabs.tabText(i) for i in range(tabs.count())].index("Yapay Zekâ"))
+    page = tabs.widget([tabs.tabText(i) for i in range(tabs.count())].index("Yapay Zeka"))
     assert not page.findChildren(QtWidgets.QTableWidget)
     d.close()
 

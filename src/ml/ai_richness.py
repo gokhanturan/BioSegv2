@@ -1,7 +1,7 @@
 """
 src/ml/ai_richness.py
 =====================
-"Yapay zekâ ile tür zenginliği" sekmesinin verisi: kayıtlı model sonuçlarındaki `zenginlik_uyumu`
+"Yapay zeka ile tür zenginliği" sekmesinin verisi: kayıtlı model sonuçlarındaki `zenginlik_uyumu`
 (richness_validation.agreement_from_oof çıktısı) modeller yan yana, eşik eşik tablolanır.
 
 Ne ölçülür (açıkça): girdi uzmanın ayırdığı SEGMENTLERDİR; her segmentin sınıflandırması, o segmentin kaydını

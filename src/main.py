@@ -2,6 +2,11 @@
 
 import sys
 import os
+# --- PAKETLENMIS (.exe) CALISMA ICIN KRITIK: bu iki satir, agir iceri aktarmalardan (PyQt5, TensorFlow, arayuz) ONCE
+# gelmeli. `birdnet` paketi encode_arrays cagrisinda Windows'ta 'spawn' ile alt surecler baslatir; paketli uygulamada
+# her alt surec BioSeg.exe'nin yeni bir kopyasidir. freeze_support() bu alt sureci algilayip ana arayuzu acmadan calistirir.
+import multiprocessing
+multiprocessing.freeze_support()
 import faulthandler
 import traceback
 from datetime import datetime
@@ -16,7 +21,9 @@ from PyQt5.QtCore import Qt
 from src.ui.main_window import BirdSoundApp
 
 
-_LOG_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Paketli calismada gunluk dosyalari .exe'nin yanina yazilir (onefile'da __file__ gecici klasoru gosterir).
+_LOG_DIR = (os.path.dirname(sys.executable) if getattr(sys, "frozen", False)
+            else os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 _fault_file = None
 
 
@@ -77,4 +84,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main()

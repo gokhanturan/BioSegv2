@@ -206,6 +206,9 @@ class BirdNETEmbedder:
 
 
 def _project_root() -> str:
+    import sys
+    if getattr(sys, "frozen", False):          # paketli uygulama: .exe'nin bulundugu klasor
+        return os.path.dirname(sys.executable)
     return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 

@@ -1,7 +1,7 @@
 """
 src/ml/richness_validation.py
 =============================
-Yapay zekâ (model) ile belirlenen tür zenginliğini, uzman etiketlerinden
+Yapay zeka (model) ile belirlenen tür zenginliğini, uzman etiketlerinden
 elde edilen zenginlikle karşılaştırır.
 
 Kapsam (açıkça): Girdi, uzmanın zaten ayırdığı SEGMENTLERDİR; model her segmentin
