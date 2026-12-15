@@ -3,12 +3,11 @@
 **BioSeg Labeling Studio v2.0** · Doktora tezi yazılımı · Süleyman Demirel Üniversitesi, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği Anabilim Dalı
 
 [![Lisans: AGPL v3](https://img.shields.io/badge/Lisans-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24110426.svg)](https://doi.org/10.5281/zenodo.24110426)
-
-[English README](README.en.md)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 
 BioSeg, kuş ses kayıtlarını segmentlere ayırmak, uzman doğrulamasıyla etiketlemek ve yapılandırılmış bir veri seti oluşturmak için geliştirilmiş açık kaynaklı bir araştırma yazılımıdır. Yazılım; dalga biçimi ve spektrogram görüntüleme, ses ön işleme (gürültü azaltma, ses düzeyi normalleştirme), **BirdNET-Analyzer** ile aday tür tespiti, zengin üstveri etiketleme, gözlenen tür zenginliği analizi (tür birikim ve seyreltme eğrileri) ve dondurulmuş **BirdNET 2.4** ile **Perch 2.0** gömülü temsilleri (tek tek ve birleşik) üzerinde tür sınıflandırıcı eğitimi ve karşılaştırması özelliklerini bir arada sunar. Çıktı, eşleşen ses segmentleriyle birlikte kullanıma hazır bir CSV veri setidir.
+
+> **Veri seti:** Bu depo yalnızca yazılımı içerir; tezde kullanılan uzman doğrulamalı ses segmentleri ve veri seti CSV dosyası depoda yer almaz ve ayrıca yayımlanacaktır. Depodaki `bird_sound_dataset.csv` yalnızca başlık satırını içerir; yazılım segment ekledikçe dosya dolar.
 
 > **Yazılımın kapsamı:** Yazılım toplam tür zenginliğini **tahmin etmez**. Tür zenginliği analizleri yalnızca gözlenen (belirlenen) türlere, tür birikim eğrilerine ve seyreltmeye dayanır; ekstrapolasyon veya asimptotik zenginlik kestiricisi içermez.
 
@@ -26,7 +25,7 @@ BioSeg, kuş ses kayıtlarını segmentlere ayırmak, uzman doğrulamasıyla eti
 - **Tür sınıflandırma:** BirdNET 2.4, Perch 2.0 ve ikisinin birleşimi üzerinde, kayıt gruplu çapraz doğrulama ile eğitim, karşılaştırma ve anlamlılık testi
 - **Yapay zeka ile tür zenginliği:** Sınıflandırma çıktılarından nokta düzeyinde tür listeleri oluşturur ve uzman listeleriyle karşılaştırır
 - **Veri kalitesi araçları:** Yinelenen ve eksik kayıt denetimi, tanım verileri yöneticisi, CSV görüntüleyici, konum haritası
-- **Platform:** Windows, Linux ve macOS (paketlenmiş `.exe` yalnızca Windows)
+- **Platform:** Windows 11'de Python 3.12 ile geliştirilmiş ve test edilmiştir. Linux ve macOS için kurulum yönergeleri verilmiştir, ancak bu sistemlerde test edilmemiştir (paketlenmiş `.exe` yalnızca Windows)
 
 > **Modellerin rolleri:** Aday tür tespiti ("Ötüş Tespiti") yalnızca **BirdNET** ile yapılır. "Tür Sınıflandırma Eğitimi" aracında **BirdNET 2.4** ve **Perch 2.0** dondurulmuş özellik çıkarıcı olarak kullanılır (ince ayar yapılmaz): BirdNET 2.4 her 3 saniyelik etiketli segmenti 1024 boyutlu, Perch 2.0 ise 1536 boyutlu bir gömülü temsile dönüştürür; üçüncü seçenek ikisini art arda ekler (2560 boyut, erken birleştirme). Her temsil üzerinde aynı tarifle (katman genişlikleri girdi boyutuna göre ölçeklenir) bir MLP sınıflandırıcı eğitilir ve üçü kayıt gruplu çapraz doğrulamayla karşılaştırılır. Perch 2.0, 5 saniyelik pencere bekler; 3 saniyelik segmentler 5 saniyeye sıfırla tamamlanır. Bu, modelin belirtimi dışındadır ve Perch sonuçları bu bilgiyle yorumlanmalıdır.
 
@@ -71,7 +70,7 @@ BioSeg v1.0, aşağıdaki makaleyle tanıtılmıştır; v1.0 için bu makaleye a
    brew install ffmpeg
    ```
 5. **BirdNET gömülü temsilleri** `birdnet` paketiyle çıkarılır; BirdNET 2.4 modeli ilk kullanımda otomatik indirilir.
-6. **Perch 2.0 modeli** `kagglehub` ile Kaggle'dan indirilir (işlemci sürümü: `google/bird-vocalization-classifier`, TensorFlow 2, `perch_v2_cpu`, sürüm 1; GPU sürümü: `perch_v2`). İsterseniz modeli elle indirip uygulama klasöründeki `perch_model/` klasörüne koyabilir ya da `PERCH_MODEL_DIR` / `PERCH_MODEL_HANDLE` ortam değişkenlerini kullanabilirsiniz. Perch 2.0, TensorFlow ≥ 2.20 gerektirir.
+6. **Perch 2.0 modeli** `kagglehub` ile Kaggle'dan indirilir (işlemci sürümü: `google/bird-vocalization-classifier`, TensorFlow 2, `perch_v2_cpu`, sürüm 1; GPU sürümü: `perch_v2`). İsterseniz modeli elle indirip uygulama klasöründeki `perch_model/` klasörüne koyabilir ya da `PERCH_MODEL_DIR` / `PERCH_MODEL_HANDLE` ortam değişkenlerini kullanabilirsiniz. Perch 2.0, TensorFlow ≥ 2.20 gerektirir. Tezdeki analizler Python 3.12.2 ile yürütülmüştür.
 7. Yazılımı çalıştırın:
    ```bash
    python src/main.py
@@ -79,7 +78,7 @@ BioSeg v1.0, aşağıdaki makaleyle tanıtılmıştır; v1.0 için bu makaleye a
 
 ### Geliştirme ortamı olmadan çalıştırma (paketlenmiş `.exe`)
 
-PyCharm veya başka geliştirme araçları kurmadan çalıştırmak için `TEAM_SETUP_GUIDE.md` dosyasına bakın (yalnızca Python 3.12 gerektiren `setup_bioseg.bat` + `run_bioseg.bat` çifti). PyInstaller ile tek tıkla açılan bağımsız bir `BioSeg.exe` üretmek için `build_exe.bat` kullanılır.
+PyCharm veya başka geliştirme araçları kurmadan çalıştırmak için `TEAM_SETUP_GUIDE.md` dosyasına bakın (Python 3.12 gerektiren `setup_bioseg.bat` ile kurulum yapılır, ardından `run_bioseg.bat` ile program başlatılır). PyInstaller ile tek tıkla açılan bağımsız bir `BioSeg.exe` üretmek için `build_exe.bat` kullanılır.
 
 ## 🛠️ Sorun Giderme
 
@@ -300,14 +299,15 @@ Sınıflandırıcı: Yoğun katman (ReLU) → toplu normalleştirme → %40 bır
 - h₁ = min(512, max(64, ⌊d/3⌋)), h₂ = min(256, max(32, ⌊h₁/2⌋))
 - BirdNET 2.4 (d = 1024): 341; 170 · Perch 2.0 (d = 1536): 512; 256 · Birleşik (d = 2560): 512; 256
 
-Eğitim: Adam eniyileyici (Keras varsayılan öğrenme hızı), seyrek kategorik çapraz entropi, grup boyutu min(16, max(4, ⌊n/8⌋)), en fazla 100 epoch, doğrulama kaybı üzerinde erken durdurma (sabır 12, en iyi ağırlıkları geri yükleme). Sınıf dengesizliği için varsayılan olarak dengeli sınıf ağırlıkları kullanılır: w_c = N / (K · n_c). Gömülü temsiller eğitimden önce standartlaştırılmaz. Katman genişlikleri girdi boyutuna bağlı olduğundan sınıflandırıcı başlığının kapasitesi üç temsilde aynı değildir.
+Eğitim: Adam eniyileyici (Keras varsayılan öğrenme hızı), seyrek kategorik çapraz entropi, grup boyutu min(16, max(4, ⌊n/8⌋)), en fazla 100 epoch, doğrulama kaybı üzerinde erken durdurma (sabır 12, en iyi ağırlıkları geri yükleme). Sınıf dengesizliği için varsayılan olarak dengeli sınıf ağırlıkları kullanılır: w_c = N / (K · n_c). Gömülü temsiller eğitimden önce standartlaştırılmaz. Katman genişlikleri girdi boyutuna bağlı olduğundan sınıflandırıcının kapasitesi üç temsilde aynı değildir.
 
 ### Değerlendirme
 - **Kayıt gruplu, tür dengeli, 5 katlı çapraz doğrulama × 2 tekrar** (10 test sonucu). Aynı kayıttan gelen segmentler asla farklı kümelere düşmez. Her katta eğitim, doğrulama ve test kümeleri arasında ortak kayıt bulunmadığı otomatik denetlenir; ortak kayıt çıkarsa işlem hata vererek durur.
 - Eğitim kayıtlarının yaklaşık %20'si, erken durdurma için iç doğrulama kümesi olarak ayrılır. Test kümesi model seçiminde ve erken durdurmada kullanılmaz.
-- **Ölçütler:** doğruluk, makro F1 (testte örneği bulunan türler üzerinden), ağırlıklı F1, makro PR-AUC (bire karşı hepsi), tüm katların tahminlerinden havuzlanmış karmaşıklık matrisi ve tür bazlı kesinlik/duyarlılık/F1, segment sayısı ile F1 arasında Spearman korelasyonu. Karmaşıklık matrisinde güven eşiği uygulanmaz.
+- **Ölçütler:** doğruluk, makro F1 (testte örneği bulunan türler üzerinden), ağırlıklı F1, makro PR-AUC (bire karşı hepsi), tüm katların tahminlerinden havuzlanmış karışıklık matrisi ve tür bazlı kesinlik/duyarlılık/F1, segment sayısı ile F1 arasında Spearman korelasyonu. Karışıklık matrisinde güven eşiği uygulanmaz.
 - **Öğrenme eğrisi:** Eğitim kayıtlarının %25, %50, %75 ve %100'ü ile; azaltma tür başına yapılır, alt kümeler iç içedir, test ve doğrulama kümeleri sabittir.
 - **Modeller arası karşılaştırma:** Makro F1 farkları üzerinden eşleştirilmiş, **Nadeau–Bengio düzeltmeli t testi** (Nadeau ve Bengio, 2003). İki model yalnızca aynı sınıf kümesi ve aynı (tekrar, kat) bölmeleriyle değerlendirilmişse karşılaştırılır. Birinci ailede (BirdNET–Perch) düzeltme yapılmaz; ikinci ailede (birleşik–BirdNET, birleşik–Perch) **Holm** düzeltmesi uygulanır (Holm, 1979). Anlamlı fark bulunamaması, modellerin eşdeğer olduğunu değil, mevcut veriyle farkın kanıtlanamadığını gösterir.
+- **Alternatif sınıflandırıcılar:** Tezdeki MLP sınıflandırıcısının altı alternatifle (Logistic Regression, Linear SVM, RBF SVM, k-NN, Random Forest, Extra Trees) karşılaştırması yazılımın arayüzünde yer almaz; aynı gömülü temsiller ve kat bölmeleriyle Google Colab not defterinde yapılmıştır (`notebooks/MLP_karsilastirma_BioSeg_v2.ipynb`). Bu karşılaştırma MLP seçildikten sonra, ek bir değerlendirme olarak yapılmıştır.
 - **Tekrarlanabilirlik:** Kat bölmeleri için tohum 42 + tekrar numarasıdır. Model başlatma ve eğitim rastgeleliği her kat için ayrıca sabitlenir (`keras.utils.set_random_seed`). Her sonuç, bölme parmak iziyle birlikte kaydedilir.
 
 ### Yapay zeka ile tür zenginliği
@@ -338,7 +338,7 @@ Bu proje GNU Affero Genel Kamu Lisansı v3.0 (AGPL-3.0) ile lisanslanmıştır. 
 
 **BioSeg v2.0**'ı araştırmanızda kullanırsanız lütfen aşağıdaki yazılım kaydına ve tez çalışmasına, BioSeg v1.0'dan gelen altyapı için ise yukarıdaki *SoftwareX* makalesine atıf yapınız:
 
-> Turan, G. (2026). *BioSeg Labeling Studio v2.0* (Sürüm 2.0.0) [Yazılım]. Zenodo. https://doi.org/10.5281/zenodo.24110426
+> Turan, G. (2026). *BioSeg Labeling Studio v2.0* [Yazılım]. GitHub. https://github.com/gokhanturan/BioSegv2
 
 > Turan, G. (2026). *Yapay Zeka ile Kuş Seslerinin Akustik Analizi ve Tür Zenginliğinin Belirlenmesi* (Doktora tezi). Süleyman Demirel Üniversitesi, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği Anabilim Dalı, Isparta.
 
@@ -369,15 +369,20 @@ BioSegv2/
 │   │                          # (insidans matrisi, seyreltme), konum haritası, veri kalitesi
 │   ├── ui/                    # Ana uygulama penceresi
 │   └── main.py                # Uygulama giriş noktası
-├── examples/                  # Örnek ses kayıtları
+├── examples/                  # Örnek ses kaydı
+├── notebooks/                 # Altı alternatif sınıflandırıcıyla karşılaştırma (Google Colab)
 ├── screenshots/               # Arayüz ekran görüntüleri
 ├── tests/                     # Birim testleri
 ├── requirements.txt           # Python bağımlılıkları
+├── *.py (kök dizin)           # Tezdeki analizleri ve şekilleri üreten betikler
+│                              # (çapraz doğrulama, temel çizgiler, gömülü temsil karşılaştırması,
+│                              # tür zenginliği çıkarımı ve doğrulaması, denetim betikleri)
+├── CITATION.cff               # Atıf üstverisi
+├── sdu-logo.png               # Arayüzde kullanılan logo
 ├── setup_bioseg.bat           # Tek tıkla ortam kurulumu (PyCharm gerekmez)
 ├── run_bioseg.bat             # Kurulumdan sonra tek tıkla başlatıcı
 ├── build_exe.bat              # PyInstaller ile bağımsız BioSeg.exe üretir
 ├── TEAM_SETUP_GUIDE.md        # Veri toplama ekibine devir kılavuzu
 ├── README.md                  # Türkçe belgelendirme
-├── README.en.md               # İngilizce belgelendirme
 └── LICENSE                    # AGPL-3.0 lisansı
 ```
